@@ -1,0 +1,67 @@
+:root {
+  /* Core Namo Narayana Palette */
+  --nn-cream: #fff8f0;
+  --nn-cream-soft: #f5f1e8;
+  --nn-collection-bg: #fbf7ef;
+  --nn-scheme1-bg: #f3f3f3;
+  --nn-white: #ffffff;
+
+  --nn-deep-forest: #082617;
+  --nn-forest: #00584b;
+  --nn-forest-2: #003f36;
+  --nn-leaf: #235a49;
+  --nn-leaf-hover: #1c4a3b;
+  --nn-pdp-accent: #0f4d3a;
+  --nn-pdp-accent-soft: #e4f2e4;
+
+  --nn-saffron: #e39a1f;
+  --nn-mustard: #e9a13b;
+  --nn-mustard-hover: #d18c23;
+  --nn-gold-bright: #f2c811;
+  --nn-amber-contrast: #ffbc71;
+
+  --nn-brown: #3e2723;
+  --nn-text: #2b211d;
+  --nn-ink: #1c2b26;
+  --nn-dark-body: #242424;
+  --nn-header-text: #1a1a1a;
+  --nn-muted: #6b5d55;
+  --nn-bark: #5c6b65;
+  --nn-pdp-muted: #7a827e;
+
+  --nn-hairline: #e3dccc;
+  --nn-card-border: #e7e1d5;
+  --nn-header-border: #e8e8e8;
+  --nn-pdp-border: #e3e3e3;
+
+  --nn-star: #f5b301;
+  --nn-bs-star: #f5a623;
+  --nn-jdgm-teal: #108474;
+
+  --nn-checkout-burgundy: #651e2b;
+  --nn-checkout-burgundy-hover: #531722;
+
+  --nn-marquee-taupe: #dbc1b3;
+  --nn-footer-bg: #f0eee9;
+
+  /* Typography */
+  --nn-font-head: var(--font-fraunces), Georgia, serif;
+  --nn-font-body: var(--font-figtree), system-ui, -apple-system, sans-serif;
+  --nn-font-pdp: var(--font-poppins), var(--font-figtree), sans-serif;
+
+  /* Containers & Layout */
+  --nn-container: 1200px;
+  --nn-container-md: 1280px;
+  --nn-container-lg: 1320px;
+  --nn-container-xl: 1360px;
+  --nn-hero-max: 1600px;
+  --nn-header-height: 72px;
+
+  /* Spacing & Radii */
+  --nn-section-py: clamp(48px, 6vw, 76px);
+  --nn-gap: clamp(16px, 2vw, 24px);
+  --nn-radius: 12px;
+  --nn-radius-sm: 10px;
+  --nn-shadow: 0 1px 3px rgba(28, 43, 38, 0.06);
+  --nn-shadow-hover: 0 10px 28px rgba(28, 43, 38, 0.1);
+}
