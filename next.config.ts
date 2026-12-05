@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 
+const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
 const nextConfig: NextConfig = {
+  ...(isStaticExport
+    ? {
+        output: "export",
+        trailingSlash: true,
+        basePath: "/Gheeee",
+        assetPrefix: "/Gheeee",
+      }
+    : {}),
   serverExternalPackages: ["@prisma/client", "prisma", "bcryptjs"],
   images: {
+    unoptimized: isStaticExport,
     remotePatterns: [
       {
         protocol: "https",

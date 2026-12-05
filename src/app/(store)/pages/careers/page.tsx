@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { SITE_BRAND } from "@/data/site-content";
+import { IS_STATIC_EXPORT, staticSubmitContact } from "@/lib/static-client";
 
 const careersSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
@@ -31,6 +32,20 @@ export default function CareersPage() {
 
   const onSubmit = async (values: CareersValues) => {
     setNotice(null);
+    if (IS_STATIC_EXPORT) {
+      staticSubmitContact({
+        name: values.name,
+        email: values.email,
+        phone: values.phone ?? "",
+        message: `[Careers Inquiry] ${values.comment}`,
+      });
+      setNotice({
+        ok: true,
+        text: "Thank you for applying! Our team will review your note and get in touch.",
+      });
+      reset();
+      return;
+    }
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

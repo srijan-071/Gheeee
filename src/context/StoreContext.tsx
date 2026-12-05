@@ -8,6 +8,15 @@ import React, {
   useState,
 } from "react";
 import type { CartDTO, CartItemDTO } from "@/lib/cart-server";
+import {
+  IS_STATIC_EXPORT,
+  staticAddToCart,
+  staticApplyCoupon,
+  staticLoadCart,
+  staticRemoveCartItem,
+  staticRemoveCoupon,
+  staticUpdateCartQuantity,
+} from "@/lib/static-client";
 
 interface StoreContextValue {
   cart: CartDTO;
@@ -55,6 +64,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [wishlistSlugs, setWishlistSlugs] = useState<string[]>([]);
 
   const refreshCart = useCallback(async () => {
+    if (IS_STATIC_EXPORT) {
+      setCart(staticLoadCart());
+      return;
+    }
     try {
       const res = await fetch("/api/cart", { cache: "no-store" });
       if (res.ok) {
@@ -69,14 +82,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     void (async () => {
-      try {
-        const res = await fetch("/api/cart", { cache: "no-store" });
-        if (res.ok && active) {
-          const data = (await res.json()) as CartDTO;
-          setCart(data);
+      if (IS_STATIC_EXPORT) {
+        if (active) setCart(staticLoadCart());
+      } else {
+        try {
+          const res = await fetch("/api/cart", { cache: "no-store" });
+          if (res.ok && active) {
+            const data = (await res.json()) as CartDTO;
+            setCart(data);
+          }
+        } catch {
+          // Ignore transient fetch errors on mount
         }
-      } catch {
-        // Ignore transient fetch errors on mount
       }
       try {
         const raw = localStorage.getItem("nn_wishlist");
@@ -107,6 +124,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       quantity = 1,
       openDrawer = false
     ) => {
+      if (IS_STATIC_EXPORT) {
+        setCart(staticAddToCart(productId, variantId, quantity));
+        if (openDrawer) setIsCartOpen(true);
+        return;
+      }
       setIsCartLoading(true);
       try {
         const res = await fetch("/api/cart", {
@@ -127,6 +149,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const updateQuantity = useCallback(async (itemId: string, quantity: number) => {
+    if (IS_STATIC_EXPORT) {
+      setCart(staticUpdateCartQuantity(itemId, quantity));
+      return;
+    }
     setIsCartLoading(true);
     try {
       const res = await fetch("/api/cart", {
@@ -144,6 +170,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const removeItem = useCallback(async (itemId: string) => {
+    if (IS_STATIC_EXPORT) {
+      setCart(staticRemoveCartItem(itemId));
+      return;
+    }
     setIsCartLoading(true);
     try {
       const res = await fetch(`/api/cart?itemId=${encodeURIComponent(itemId)}`, {
@@ -159,6 +189,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const applyCoupon = useCallback(async (code: string) => {
+    if (IS_STATIC_EXPORT) {
+      const res = staticApplyCoupon(code);
+      if (res.ok && res.cart) setCart(res.cart);
+      return { ok: res.ok, message: res.message };
+    }
     setIsCartLoading(true);
     try {
       const res = await fetch("/api/cart/coupon", {
@@ -185,6 +220,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const removeCoupon = useCallback(async () => {
+    if (IS_STATIC_EXPORT) {
+      setCart(staticRemoveCoupon());
+      return;
+    }
     setIsCartLoading(true);
     try {
       const res = await fetch("/api/cart/coupon", { method: "DELETE" });

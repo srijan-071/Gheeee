@@ -7,6 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { LogOut, Package, User as UserIcon } from "lucide-react";
 import { formatINR, formatShortDate } from "@/lib/format";
+import {
+  IS_STATIC_EXPORT,
+  staticGetAccountState,
+  staticLoginUser,
+  staticLogoutUser,
+  staticRegisterUser,
+  staticSaveAddress,
+} from "@/lib/static-client";
 
 interface AccountUser {
   id: string;
@@ -68,6 +76,19 @@ export default function AccountPage() {
   });
 
   const loadAccount = async () => {
+    if (IS_STATIC_EXPORT) {
+      const data = staticGetAccountState();
+      setUser(data.user);
+      setOrders(data.orders);
+      if (data.user) {
+        setAddrLine(data.user.addressLine1 ?? "");
+        setCity(data.user.city ?? "");
+        setStateName(data.user.state ?? "");
+        setPincode(data.user.pincode ?? "");
+      }
+      setLoading(false);
+      return;
+    }
     try {
       const res = await fetch("/api/auth/me", { cache: "no-store" });
       if (res.ok) {
@@ -89,6 +110,21 @@ export default function AccountPage() {
   useEffect(() => {
     let active = true;
     void (async () => {
+      if (IS_STATIC_EXPORT) {
+        const data = staticGetAccountState();
+        if (active) {
+          setUser(data.user);
+          setOrders(data.orders);
+          if (data.user) {
+            setAddrLine(data.user.addressLine1 ?? "");
+            setCity(data.user.city ?? "");
+            setStateName(data.user.state ?? "");
+            setPincode(data.user.pincode ?? "");
+          }
+          setLoading(false);
+        }
+        return;
+      }
       try {
         const res = await fetch("/api/auth/me", { cache: "no-store" });
         if (res.ok && active) {
@@ -113,6 +149,15 @@ export default function AccountPage() {
 
   const onLogin = async (values: LoginValues) => {
     setAuthError(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticLoginUser(values.email, values.password);
+      if (!res.ok) {
+        setAuthError(res.error ?? "Login failed.");
+        return;
+      }
+      await loadAccount();
+      return;
+    }
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -128,6 +173,15 @@ export default function AccountPage() {
 
   const onRegister = async (values: RegisterValues) => {
     setAuthError(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticRegisterUser(values);
+      if (!res.ok) {
+        setAuthError(res.error ?? "Registration failed.");
+        return;
+      }
+      await loadAccount();
+      return;
+    }
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -144,6 +198,21 @@ export default function AccountPage() {
   const onSaveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     setAddressSavedMsg(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticSaveAddress({
+        addressLine1: addrLine,
+        city,
+        state: stateName,
+        pincode,
+      });
+      if (!res.ok) {
+        setAddressSavedMsg(res.error ?? "Could not save address.");
+        return;
+      }
+      setAddressSavedMsg("Saved shipping address updated.");
+      await loadAccount();
+      return;
+    }
     const res = await fetch("/api/auth/me", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -164,6 +233,12 @@ export default function AccountPage() {
   };
 
   const handleLogout = async () => {
+    if (IS_STATIC_EXPORT) {
+      staticLogoutUser();
+      setUser(null);
+      setOrders([]);
+      return;
+    }
     await fetch("/api/auth/me", { method: "DELETE" });
     setUser(null);
     setOrders([]);

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import {
   getAllProductsSorted,
   getBlogPostBySlug,
+  getBlogPosts,
   getRelatedBlogPosts,
 } from "@/lib/catalog-queries";
 import { formatShortDate } from "@/lib/format";
@@ -16,6 +17,11 @@ interface ArticlePageProps {
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export async function generateStaticParams() {
+  const { posts } = await getBlogPosts(1, 100);
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({
   params,

@@ -12,6 +12,11 @@ import type { ProductDTO } from "@/lib/catalog-queries";
 import { useStore } from "@/context/StoreContext";
 import { PDP_FAQS, SITE_BRAND } from "@/data/site-content";
 import { formatINR, formatShortDate } from "@/lib/format";
+import {
+  IS_STATIC_EXPORT,
+  staticGetExtraReviews,
+  staticSubmitReview,
+} from "@/lib/static-client";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FaqAccordion } from "@/components/common/FaqAccordion";
 
@@ -101,8 +106,16 @@ export function ProductDetailView({
       setShowStickyBar(window.scrollY > 560);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (IS_STATIC_EXPORT) {
+      void Promise.resolve().then(() => {
+        const saved = staticGetExtraReviews(product.id);
+        if (saved.length > 0) {
+          setReviews([...saved, ...initialReviews]);
+        }
+      });
+    }
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [product.id, initialReviews]);
 
   const activeMedia = mediaItems[activeMediaIndex] ?? mediaItems[0];
 
@@ -117,6 +130,14 @@ export function ProductDetailView({
 
   const onSubmitReview = async (values: ReviewFormValues) => {
     setReviewNotice(null);
+    if (IS_STATIC_EXPORT) {
+      const created = staticSubmitReview({ ...values, productId: product.id });
+      setReviews((prev) => [created, ...prev]);
+      setReviewNotice("Thank you! Your review has been published.");
+      setShowReviewForm(false);
+      reset();
+      return;
+    }
     const res = await fetch("/api/reviews", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

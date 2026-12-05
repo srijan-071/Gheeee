@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { SITE_BRAND } from "@/data/site-content";
+import { IS_STATIC_EXPORT, staticSubmitContact } from "@/lib/static-client";
 
 const contactFormSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
@@ -33,6 +34,12 @@ export default function ContactPage() {
 
   const onSubmit = async (values: ContactFormValues) => {
     setStatusMsg(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticSubmitContact(values);
+      setStatusMsg({ ok: res.ok, text: res.message });
+      reset();
+      return;
+    }
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

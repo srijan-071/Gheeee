@@ -22,6 +22,10 @@ import {
   FOOTER_MARQUEE_TEXT,
   SITE_BRAND,
 } from "@/data/site-content";
+import {
+  IS_STATIC_EXPORT,
+  staticSubscribeNewsletter,
+} from "@/lib/static-client";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -40,6 +44,12 @@ export function Footer() {
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
+    if (IS_STATIC_EXPORT) {
+      const res = staticSubscribeNewsletter(email);
+      setNewsletterMsg({ ok: res.ok, text: res.message });
+      if (res.ok) setEmail("");
+      return;
+    }
     setSubmitting(true);
     setNewsletterMsg(null);
     try {

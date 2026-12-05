@@ -19,6 +19,7 @@ import { useStore } from "@/context/StoreContext";
 import type { ProductDTO } from "@/lib/catalog-queries";
 import { SITE_BRAND } from "@/data/site-content";
 import { formatINR } from "@/lib/format";
+import { IS_STATIC_EXPORT, staticCheckPincode } from "@/lib/static-client";
 
 interface CartDrawerProps {
   upsellProducts: ProductDTO[];
@@ -63,6 +64,11 @@ export function CartDrawer({ upsellProducts }: CartDrawerProps) {
 
   const handlePincodeCheck = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (IS_STATIC_EXPORT) {
+      const pinRes = staticCheckPincode(pincode);
+      setPincodeStatus({ ok: pinRes.ok, text: pinRes.message });
+      return;
+    }
     const res = await fetch(
       `/api/pincode?code=${encodeURIComponent(pincode.trim())}`
     );

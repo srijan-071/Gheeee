@@ -10,6 +10,11 @@ import { CheckCircle2, Lock, ShieldCheck, Truck } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { SITE_BRAND } from "@/data/site-content";
 import { formatINR } from "@/lib/format";
+import {
+  IS_STATIC_EXPORT,
+  staticGetAccountState,
+  staticPlaceOrder,
+} from "@/lib/static-client";
 
 const checkoutFormSchema = z.object({
   customerName: z.string().trim().min(2, "Full name is required"),
@@ -63,6 +68,19 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const prefillFromAccount = async () => {
+      if (IS_STATIC_EXPORT) {
+        const { user } = staticGetAccountState();
+        if (user) {
+          setValue("customerName", user.name ?? "");
+          setValue("customerEmail", user.email ?? "");
+          if (user.phone) setValue("customerPhone", user.phone);
+          if (user.addressLine1) setValue("shippingAddress", user.addressLine1);
+          if (user.city) setValue("city", user.city);
+          if (user.state) setValue("state", user.state);
+          if (user.pincode) setValue("pincode", user.pincode);
+        }
+        return;
+      }
       try {
         const res = await fetch("/api/auth/me", { cache: "no-store" });
         if (!res.ok) return;
@@ -94,6 +112,22 @@ export default function CheckoutPage() {
 
   const onSubmit = async (values: CheckoutFormValues) => {
     setSubmitError(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticPlaceOrder(values);
+      if (!res.ok || !res.order) {
+        setSubmitError(res.error ?? "Could not complete checkout.");
+        return;
+      }
+      setPlacedOrder({
+        orderNumber: res.order.orderNumber,
+        totalAmount: res.order.totalAmount,
+        paymentMethod: res.order.paymentMethod,
+        paymentStatus: res.order.paymentStatus,
+        trackingNote: res.order.trackingNote,
+      });
+      await refreshCart();
+      return;
+    }
     const res = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { CheckCircle2, PackageSearch, Truck } from "lucide-react";
 import { formatINR, formatShortDate } from "@/lib/format";
+import { IS_STATIC_EXPORT, staticTrackOrder } from "@/lib/static-client";
 
 interface TrackedOrder {
   orderNumber: string;
@@ -53,6 +54,17 @@ function TrackOrderInner() {
     if (!ord.trim()) return;
     setLoading(true);
     setError(null);
+    if (IS_STATIC_EXPORT) {
+      const res = staticTrackOrder(ord, cont);
+      if (!res.ok || !res.order) {
+        setOrder(null);
+        setError(res.error ?? "Order not found.");
+      } else {
+        setOrder(res.order as TrackedOrder);
+      }
+      setLoading(false);
+      return;
+    }
     try {
       const qs = new URLSearchParams({
         orderNumber: ord.trim(),
@@ -77,6 +89,17 @@ function TrackOrderInner() {
     if (!initialOrder.trim()) return;
     let active = true;
     void (async () => {
+      if (IS_STATIC_EXPORT) {
+        const res = staticTrackOrder(initialOrder);
+        if (!active) return;
+        if (!res.ok || !res.order) {
+          setOrder(null);
+          setError(res.error ?? "Order not found.");
+        } else {
+          setOrder(res.order as TrackedOrder);
+        }
+        return;
+      }
       try {
         const qs = new URLSearchParams({ orderNumber: initialOrder.trim() });
         const res = await fetch(`/api/orders/track?${qs.toString()}`);

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { PRODUCTS_SEED } from "@/data/catalog";
 import {
   getAllProductsSorted,
   getProductBySlug,
@@ -12,6 +13,18 @@ interface ProductPageProps {
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export async function generateStaticParams() {
+  try {
+    const products = await getAllProductsSorted("best-selling");
+    if (products.length > 0) {
+      return products.map((p) => ({ slug: p.slug }));
+    }
+  } catch {
+    // Fallback cleanly to static seed SKUs
+  }
+  return PRODUCTS_SEED.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,

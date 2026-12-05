@@ -7,8 +7,6 @@ import { FloatingCartPill } from "@/components/cart/FloatingCartPill";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { getAllProductsSorted } from "@/lib/catalog-queries";
 
-export const dynamic = "force-dynamic";
-
 export default async function StoreLayout({
   children,
 }: {

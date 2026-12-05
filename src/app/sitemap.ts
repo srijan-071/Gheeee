@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
-import { prisma } from "@/lib/prisma";
+import {
+  getAllCategories,
+  getAllProductsSorted,
+  getBlogPosts,
+} from "@/lib/catalog-queries";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -29,32 +33,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
   }));
 
-  const [products, categories, posts] = await Promise.all([
-    prisma.product.findMany({
-      where: { status: "ACTIVE" },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.category.findMany({
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.blogPost.findMany({
-      select: { slug: true, updatedAt: true },
-    }),
+  const [products, categories, blogData] = await Promise.all([
+    getAllProductsSorted("best-selling"),
+    getAllCategories(),
+    getBlogPosts(1, 100),
   ]);
 
   const productEntries = products.map((p) => ({
     url: `${siteUrl}/products/${p.slug}`,
-    lastModified: p.updatedAt,
+    lastModified: new Date(),
   }));
 
   const categoryEntries = categories.map((c) => ({
     url: `${siteUrl}/collections/${c.slug}`,
-    lastModified: c.updatedAt,
+    lastModified: new Date(),
   }));
 
-  const blogEntries = posts.map((post) => ({
+  const blogEntries = blogData.posts.map((post) => ({
     url: `${siteUrl}/blogs/news/${post.slug}`,
-    lastModified: post.updatedAt,
+    lastModified: new Date(post.publishedAt),
   }));
 
   return [...staticRoutes, ...categoryEntries, ...productEntries, ...blogEntries];
