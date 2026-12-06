@@ -132,21 +132,7 @@ function TrackOrderInner() {
   return (
     <div className="w-full bg-[#FBF7EF] min-h-[70vh] py-12 px-4 lg:px-8">
       <div className="max-w-[780px] mx-auto space-y-8">
-        <div className="text-center space-y-2">
-          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#5C6B65]">
-            ORDER STATUS
-          </p>
-          <h1 className="font-heading text-[32px] md:text-[42px] font-semibold text-[#1C2B26]">
-            Track Your Order
-          </h1>
-          <p className="text-[14px] text-[#5C6B65]">
-            Enter your Order ID (for example{" "}
-            <code className="px-1.5 py-0.5 rounded bg-white border border-[#E7E1D5]">
-              NN-2026-1001
-            </code>
-            ) to view real-time status and shipment details.
-          </p>
-        </div>
+        <TrackOrderHeader />
 
         <form
           onSubmit={handleSubmit}
@@ -297,9 +283,37 @@ function TrackOrderInner() {
   );
 }
 
+function TrackOrderHeader() {
+  return (
+    <div className="text-center space-y-2">
+      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#5C6B65]">
+        ORDER STATUS
+      </p>
+      <h1 className="font-heading text-[32px] md:text-[42px] font-semibold text-[#1C2B26]">
+        Track Your Order
+      </h1>
+      <p className="text-[14px] text-[#5C6B65]">
+        Enter your Order ID (for example{" "}
+        <code className="px-1.5 py-0.5 rounded bg-white border border-[#E7E1D5]">
+          NN-2026-1001
+        </code>
+        ) to view real-time status and shipment details.
+      </p>
+    </div>
+  );
+}
+
 export default function TrackOrderPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <div className="w-full bg-[#FBF7EF] min-h-[70vh] py-12 px-4 lg:px-8">
+          <div className="max-w-[780px] mx-auto space-y-8">
+            <TrackOrderHeader />
+          </div>
+        </div>
+      }
+    >
       <TrackOrderInner />
     </Suspense>
   );

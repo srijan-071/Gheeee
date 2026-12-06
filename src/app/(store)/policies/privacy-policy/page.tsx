@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { PolicyPageLayout } from "@/components/common/PolicyPageLayout";
 import { SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Privacy Policy",
   description:
-    "Namo Narayana Privacy Policy — how we collect, use, and protect your personal information.",
-  alternates: { canonical: "/policies/privacy-policy" },
-};
+    "Read Namo Narayana Privacy Policy detailing how Himani Foods Pvt. Ltd. collects, uses, stores, and protects customer data.",
+  path: "/policies/privacy-policy",
+});
 
 const SECTIONS = [
   {

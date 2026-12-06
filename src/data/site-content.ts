@@ -2,9 +2,9 @@ export const SITE_BRAND = {
   name: "Namo Narayana",
   legalName: "Himani Foods Private Limited",
   copyrightName: "Himani Foods Pvt. Ltd.",
-  tagline: "Tradition in every spoon Purity in every product",
+  tagline: "Tradition in every spoon, purity in every jar.",
   description:
-    "From native farms to your family, we bring food that's pure, honest, natural, and made the way it should be.",
+    "Directly from native Indian dairy farms to your table—pure, unhurried A2 Gir Cow Bilona Ghee crafted without shortcuts or preservatives.",
   address:
     "Corporate Office - HIMANI FARM FOOD Behal Bhiwani Haryana 127028, Near Akta Furniture and Electronics, Bhiwani, Haryana, India, 127028 Grievance Officer: Dalbir Jakhar",
   shortAddress:
@@ -73,83 +73,92 @@ export const SITE_BRAND = {
   },
 };
 
-export const ANNOUNCEMENT_TEXT = "Free COD - Cash On Delivery Pan India";
+export const ANNOUNCEMENT_TEXT =
+  "Free Cash On Delivery Pan India · Lab Report in Every Pack";
 
 export const TRUST_MARQUEE_ITEMS = [
-  "100% Pure",
-  "No Preservatives",
-  "Farm Fresh",
-  "Premium Quality",
-  "Fast Delivery",
+  "100% Pure A2 Bilona",
+  "Zero Preservatives",
+  "Direct from Native Farms",
+  "90+ Lab Quality Checks",
+  "Free Pan-India COD",
 ];
 
 export const FOOTER_MARQUEE_TEXT =
-  "PURE BILONA GHEE • MADE IN INDIA • 100% NATURAL • FARM TO FAMILY";
+  "HAND-CHURNED A2 BILONA GHEE • 90+ QUALITY CHECKS • ZERO PRESERVATIVES • FARM TO FAMILY";
 
 export const STATS_ITEMS = [
   { number: "5,000", suffix: "+", label: "Farming Families Connected" },
-  { number: "90", suffix: "+", label: "90+ Quality Checks" },
-  { number: "100", suffix: "%", label: "100% Free from Preservatives" },
-  { number: "27,000", suffix: "+", label: "People Trust Namo Narayana" },
+  { number: "90", suffix: "+", label: "Accredited Quality Checks" },
+  { number: "100", suffix: "%", label: "Free from Preservatives" },
+  { number: "27,000", suffix: "+", label: "Households Trust Us" },
 ];
 
 export const BILONA_STEPS = [
   {
     step: "Step-1",
-    title: "1. Our Gir Cow Farms",
+    title: "1. Indigenous Gir Cow Pastures",
+    ariaLabel: "Video showing indigenous Gir cows grazing on open green pasture",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/a8a39a93691243d4b71604ddaba24810/a8a39a93691243d4b71604ddaba24810.HD-720p-4.5Mbps-90116285.mp4?v=0",
   },
   {
     step: "Step-2",
-    title: "2. Fresh A2 Milk Collection",
+    title: "2. Morning A2 Milk Collection",
+    ariaLabel: "Video showing fresh A2 milk collection from an indigenous Gir cow",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/e4c552f4dca94ea5b1bc50e1e85bf5ea/e4c552f4dca94ea5b1bc50e1e85bf5ea.HD-1080p-7.2Mbps-90001099.mp4?v=0",
   },
   {
     step: "Step-3",
-    title: "3. Milk is Naturally Set into Curd",
+    title: "3. Earthen-Pot Curd Setting",
+    ariaLabel: "Video showing whole A2 milk naturally fermented into curd inside clay pots",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/6a63a3f8f4634836a55f65d46cf4c340/6a63a3f8f4634836a55f65d46cf4c340.HD-1080p-7.2Mbps-90001097.mp4?v=0",
   },
   {
     step: "Step-4",
-    title: "4. Traditional Bilona Method",
+    title: "4. Wooden Bilona Hand-Churning",
+    ariaLabel: "Video showing curd hand-churned with a traditional wooden bilona to separate white butter",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/6833e2996ada44949fc45e2f9e31e885/6833e2996ada44949fc45e2f9e31e885.HD-1080p-7.2Mbps-90001096.mp4?v=0",
   },
   {
     step: "Step-5",
-    title: "5. Slow-Cooked into Golden Ghee",
+    title: "5. Slow-Simmered Golden Ghee",
+    ariaLabel: "Video showing cultured makkhan slow-cooked on low heat into golden Bilona ghee",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/9baa4d26fa9445f7bac1d6242859c7db/9baa4d26fa9445f7bac1d6242859c7db.HD-1080p-7.2Mbps-90019775.mp4?v=0",
   },
   {
     step: "Step-6",
-    title: "6. Quality Checks",
+    title: "6. 90+ Lab Purity Checks",
+    ariaLabel: "Video showing quality inspection and lab testing of finished ghee batches",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/d0c8ef068d1f441380d851d75dd6092e/d0c8ef068d1f441380d851d75dd6092e.HD-1080p-4.8Mbps-97023976.mp4?v=0",
   },
   {
     step: "Step-7",
-    title: "7. Carefully Packed",
+    title: "7. Tamper-Safe Jar Packing",
+    ariaLabel: "Photograph showing sealed glass jars of Namo Narayana A2 Gir Cow Bilona Ghee packed in protective boxes",
     type: "image" as const,
     src: "https://namonarayana.com/cdn/shop/files/WhatsApp_Image_2026-07-28_at_11.01.20_PM.jpg?v=1785265436&width=600",
   },
   {
     step: "Step-8",
-    title: "8. From our farms to your family's kitchen!",
+    title: "8. From Our Farms to Your Kitchen",
+    ariaLabel: "Video showing Namo Narayana A2 Bilona Ghee served warm over home-cooked meals",
     type: "video" as const,
     src: "https://namonarayana.com/cdn/shop/videos/c/vp/a8f6b141f4234fad853747e8a7b3a14a/a8f6b141f4234fad853747e8a7b3a14a.HD-1080p-7.2Mbps-90019745.mp4?v=0",
   },
 ];
 
 export const SEO_COPY = {
-  heading: "Your Trusted Destination to Buy A2 Gir Cow Ghee Online",
+  heading: "Authentic Bilona A2 Gir Cow Ghee, Verified by Lab Science",
   paragraphs: [
-    "Food that tastes good should complement your health, too. Namo Narayana ghee has travelled a long way by undergoing 90+ quality checks. We have committed to upholding this timeless tradition alive with our 100% pure Gir cow ghee made with Bilona method.",
-    "Whether you relish it with hot chapatis, dal, rice, or any other home-cooked delicacies, our Bilona ghee is the must-have. It complements every Indian culinary experience perfectly.",
-    "With 90+ quality checks, a lab report is provided with each pack of Namo Narayana Ghee. This is to justify that your decision to buy our A2 cow ghee online is meaningful. Trust us for a transparent and informed experience of purity and authenticity!",
+    "Every batch of Namo Narayana A2 Gir Cow Bilona Ghee begins with whole A2 milk from free-grazing indigenous Gir cows. Instead of taking commercial shortcuts from milk cream, we ferment whole milk naturally in earthen pots, hand-churn cultured curd with a wooden bilona to gather fresh makkhan, and slow-simmer it in small lots for unmistakable grain and aroma.",
+    "Designed for Indian cooking and traditional wellness alike, our ghee brings rich roasted-nut aroma to warm rotis, dals, steamed rice, festive sweets, and daily Ayurvedic or pooja rituals while remaining naturally gentle on digestion.",
+    "Transparency backs every spoonful: each batch passes 90+ accredited quality checks under FSSAI Licence 20826020001243, with a batch lab report available with every pack from Himani Foods Pvt. Ltd.",
   ],
 };
 
@@ -164,24 +173,32 @@ export const PRESS_PUBLICATIONS = [
 export const INFLUENTIAL_REELS = [
   {
     id: "reel-1",
+    ariaLabel:
+      "Reel with Bharti Singh and Elvish Yadav presenting a jar of Namo Narayana A2 Gir Cow Ghee",
     videoUrl:
       "https://namonarayana.com/cdn/shop/videos/c/vp/5131a0bdf2f7425ba213594521c95c63/5131a0bdf2f7425ba213594521c95c63.HD-1080p-2.5Mbps-102416977.mp4?v=0",
     posterUrl: undefined,
   },
   {
     id: "reel-2",
+    ariaLabel:
+      "Customer family reel showing an elder tasting traditional Namo Narayana Bilona ghee",
     videoUrl:
       "https://namonarayana.com/cdn/shop/videos/c/vp/cda7ed3435cb40698d71bddb3b2e1c6e/cda7ed3435cb40698d71bddb3b2e1c6e.HD-1080p-2.5Mbps-102416984.mp4?v=0",
     posterUrl: undefined,
   },
   {
     id: "reel-3",
+    ariaLabel:
+      "Creator reel showcasing the 1 Litre Namo Narayana A2 Gir Cow Bilona Ghee glass jar",
     videoUrl:
       "https://namonarayana.com/cdn/shop/videos/c/vp/81e171d7ed60461a9316036225fe4f08/81e171d7ed60461a9316036225fe4f08.HD-1080p-2.5Mbps-102416976.mp4?v=0",
     posterUrl: undefined,
   },
   {
     id: "reel-4",
+    ariaLabel:
+      "Unboxing reel showing protective bubble-wrap packaging and Vitamin A, D, E, and K jar label highlights",
     videoUrl:
       "https://namonarayana.com/cdn/shop/videos/c/vp/4e058e0bfd0d42009d740b8c6bdc117e/4e058e0bfd0d42009d740b8c6bdc117e.HD-1080p-2.5Mbps-102416983.mp4?v=0",
     posterUrl: undefined,
@@ -217,7 +234,7 @@ export const TESTIMONIALS = [
     initial: "A",
     name: "Aman Verma",
     badge: "Verified Buyer",
-    headline: "Good first exprience",
+    headline: "Good first experience",
     quote:
       '"Ordered the 500 ml pack of A2 cow ghee online to try it first. The packaging was good and the ghee tastes fresh."',
     rating: 5,
@@ -227,35 +244,35 @@ export const TESTIMONIALS = [
 export const TESTIMONIAL_PILLS = [
   "100% Verified Reviews",
   "10,000+ Happy Families",
-  "Shipping in 24 Hours",
+  "Dispatch Within 24 Hours",
   "4.9/5 Average Rating",
 ];
 
 export const HOMEPAGE_FAQS = [
   {
-    question: "What is the Bilona method?",
+    question: "What makes the Bilona method different from commercial cream ghee?",
     answer:
-      "The Bilona method is an ancient, traditional process where curd is hand-churned to separate butter, which is then slow-cooked into ghee. It's a labour-intensive process of making Bilona ghee that preserves natural aroma and nutrition far better than modern machine methods.",
+      "The traditional Bilona method sets whole A2 Gir cow milk into curd in earthen pots, hand-churns the cultured curd with a wooden bilona to separate fresh white makkhan, and slow-cooks it on low flame. Commercial machine ghee extracts fat directly from cream for volume, whereas slow small-batch Bilona preserves rich danedar grain, natural aroma, and fat-soluble Vitamins A, D, E, and K.",
   },
   {
-    question: "How long does your ghee last?",
+    question: "How long does Namo Narayana ghee stay fresh without refrigeration?",
     answer:
-      "Stored in a cool, dry place away from direct sunlight, our Gir cow ghee stays fresh for up to 12 months. Being shelf-stable and free of moisture, it doesn't require refrigeration.",
+      "Because traditional clarification removes virtually all moisture, our ghee remains shelf-stable for up to 12 months in a cool, dry pantry away from direct sunlight—always keep the lid sealed and scoop with a clean, dry spoon.",
   },
   {
-    question: "Is it lactose-free?",
+    question: "Is Bilona A2 Gir Cow Ghee free from lactose and casein?",
     answer:
-      "Yes. The traditional Bilona process removes virtually all milk solids, leaving behind pure clarified butterfat that is naturally lactose and casein free, making it suitable even for most lactose-intolerant individuals looking to purchase A2 cow ghee online.",
+      "During slow simmering, milk proteins and sugars settle out cleanly as milk solids, leaving clarified A2 butterfat that is virtually free of lactose and casein—making it gentle even for most lactose-sensitive households.",
   },
   {
-    question: "How is it different from store-bought ghee?",
+    question: "How can I check the quality and purity of my jar?",
     answer:
-      "Most store-bought ghee is made from cream in large machines for speed and yield. Ours is hand-churned in small batches using the Bilona method — slower, but far richer in flavour, aroma, and nutrients like Vitamin A, D, E and K. This is an important distinction to consider when you buy ghee online.",
+      "Every batch from Himani Foods Pvt. Ltd. undergoes 90+ accredited quality checks for purity and zero adulteration, zero preservatives, and zero artificial essence, backed by a downloadable lab test report linked right on the homepage.",
   },
   {
-    question: "Do you ship pan-India?",
+    question: "How fast is Pan-India delivery and is Cash on Delivery free?",
     answer:
-      "Yes, you can order our cow ghee online, and we deliver across India with secure, temperature-friendly packaging. Most orders reach metro cities within 3-5 business days and other regions within 5-8 business days.",
+      "We ship pan-India in cushioned, temperature-safe packaging with Free Cash on Delivery (zero extra COD fees). Orders typically arrive within 3-5 business days in metro cities and 5-8 business days across other serviceable PIN codes.",
   },
 ];
 
@@ -273,7 +290,7 @@ export const PDP_FAQS = [
   {
     question: "How should I store Namo Narayana Ghee and what is its shelf life?",
     answer:
-      "Keep the glass jar tightly closed in a cool, dry place away from direct sunlight and moisture. Use a dry spoon each time. It stays naturally fresh for up to 12 months without refrigeration.",
+      "Keep the container tightly closed in a cool, dry place away from direct sunlight and moisture. Use a dry spoon each time. It stays naturally fresh for up to 12 months without refrigeration.",
   },
   {
     question: "Can lactose-sensitive individuals consume this ghee?",
@@ -294,7 +311,7 @@ export const PDP_FAQS = [
 
 export const FOOTER_COLUMNS = {
   shop: [
-    { label: "All Products", href: "/collections/all" },
+    { label: "All Products", href: "/collections/all-products" },
     { label: "Ghee", href: "/collections/ghee" },
     { label: "Cow Ghee 500 ml", href: "/products/pure-a2-gir-cow-ghee-500-ml" },
     { label: "Cow Ghee 1 litre", href: "/products/pure-desi-cow-ghee-1-litre" },

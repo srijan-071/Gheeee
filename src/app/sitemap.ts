@@ -4,14 +4,15 @@ import {
   getAllProductsSorted,
   getBlogPosts,
 } from "@/lib/catalog-queries";
+import { getAbsoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const ALIAS_COLLECTION_SLUGS = new Set(["all", "frontpage"]);
 
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
-    "",
+    "/",
     "/collections",
     "/collections/all-products",
     "/collections/ghee",
@@ -29,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/policies/terms-of-service",
     "/blogs/news",
   ].map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: getAbsoluteUrl(route),
     lastModified: new Date(),
   }));
 
@@ -40,17 +41,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const productEntries = products.map((p) => ({
-    url: `${siteUrl}/products/${p.slug}`,
+    url: getAbsoluteUrl(`/products/${p.slug}`),
     lastModified: new Date(),
   }));
 
-  const categoryEntries = categories.map((c) => ({
-    url: `${siteUrl}/collections/${c.slug}`,
-    lastModified: new Date(),
-  }));
+  const categoryEntries = categories
+    .filter(
+      (c) =>
+        !ALIAS_COLLECTION_SLUGS.has(c.slug) &&
+        c.slug !== "all-products" &&
+        c.slug !== "ghee"
+    )
+    .map((c) => ({
+      url: getAbsoluteUrl(`/collections/${c.slug}`),
+      lastModified: new Date(),
+    }));
 
   const blogEntries = blogData.posts.map((post) => ({
-    url: `${siteUrl}/blogs/news/${post.slug}`,
+    url: getAbsoluteUrl(`/blogs/news/${post.slug}`),
     lastModified: new Date(post.publishedAt),
   }));
 

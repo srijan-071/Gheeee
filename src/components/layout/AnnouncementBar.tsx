@@ -15,7 +15,10 @@ export function AnnouncementBar() {
       className="relative w-full bg-[#082617] text-white text-[13px] font-semibold leading-[1.4] tracking-[0.03em] py-[9px] px-10 flex items-center justify-center"
     >
       <div className="flex items-center justify-center gap-[7px] text-center">
-        <span className="text-[11px] font-bold tracking-wider opacity-90">
+        <span
+          aria-hidden="true"
+          className="text-[11px] font-bold tracking-wider opacity-90"
+        >
           🇮🇳
         </span>
         <span>{ANNOUNCEMENT_TEXT}</span>

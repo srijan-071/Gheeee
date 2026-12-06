@@ -72,3 +72,13 @@
 .cp-scope h3 {
   font-family: var(--nn-font-pdp);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nn-marquee-track,
+  .nn-marquee-fast {
+    animation: none;
+  }
+}

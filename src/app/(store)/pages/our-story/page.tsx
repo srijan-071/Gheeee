@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Story",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Our Story — Rooted in Purity",
   description:
-    "Rooted in purity — Namo Narayana began with a simple belief: food should be as pure as it was in our grandparents' kitchens.",
-  alternates: { canonical: "/pages/our-story" },
-};
+    "How Namo Narayana connects 5,000+ rural farmer families across India to bring traditional hand-churned A2 Bilona Ghee straight to your home.",
+  path: "/pages/our-story",
+});
 
 const PROMISES = [
   "Native ingredients sourced from their original growing regions",

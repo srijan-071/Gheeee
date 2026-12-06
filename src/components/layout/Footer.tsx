@@ -88,7 +88,11 @@ export function Footer() {
       <div className="w-full bg-[#DBC1B3] text-[#082617] py-2 overflow-hidden">
         <div className="nn-marquee-track flex items-center gap-8 text-[10px] font-bold uppercase tracking-[0.12em] whitespace-nowrap">
           {Array.from({ length: 10 }).map((_, idx) => (
-            <span key={idx} className="inline-block px-2">
+            <span
+              key={idx}
+              aria-hidden={idx > 0}
+              className="inline-block px-2"
+            >
               {FOOTER_MARQUEE_TEXT}
             </span>
           ))}
@@ -100,14 +104,14 @@ export function Footer() {
         <div className="max-w-[1280px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex w-12 h-12 rounded-[12px] border border-white/25 bg-white/5 items-center justify-center shrink-0">
-              <Mail className="w-5 h-5 text-[#FFBC71]" />
+              <Mail className="w-5 h-5 text-[#FFBC71]" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="font-heading text-[24px] md:text-[28px] font-bold text-white leading-tight">
+              <h2 className="font-heading text-[24px] md:text-[28px] font-bold text-white leading-tight">
                 Join the Namo Narayana Family
-              </h3>
+              </h2>
               <p className="text-[14px] text-white/80 mt-0.5">
-                Pure Goodness, Straight To Your Inbox
+                Fresh Bilona batch updates, seasonal notes, and member offers.
               </p>
             </div>
           </div>
@@ -187,14 +191,15 @@ export function Footer() {
             <div className="space-y-3">
               <Link
                 href="/"
-                aria-label="Namo Narayana"
+                aria-label="Namo Narayana Home"
                 className="inline-block"
               >
                 <Image
                   src={SITE_BRAND.assets.footerLogo}
-                  alt="Namo Narayana"
+                  alt="Namo Narayana crest emblem"
                   width={150}
                   height={72}
+                  sizes="150px"
                   className="h-[68px] w-auto object-contain"
                 />
               </Link>
@@ -221,9 +226,9 @@ export function Footer() {
                   }`}
                 />
               </button>
-              <h4 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
+              <h3 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
                 SHOP
-              </h4>
+              </h3>
               <ul
                 className={`space-y-2.5 text-[13px] text-black/85 ${
                   openAccordion === "shop" ? "block pt-1" : "hidden md:block"
@@ -258,9 +263,9 @@ export function Footer() {
                   }`}
                 />
               </button>
-              <h4 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
+              <h3 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
                 POLICIES
-              </h4>
+              </h3>
               <ul
                 className={`space-y-2.5 text-[13px] text-black/85 ${
                   openAccordion === "policies"
@@ -297,9 +302,9 @@ export function Footer() {
                   }`}
                 />
               </button>
-              <h4 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
+              <h3 className="hidden md:block font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black mb-3.5">
                 COMPANY
-              </h4>
+              </h3>
               <ul
                 className={`space-y-2.5 text-[13px] text-black/85 ${
                   openAccordion === "company"
@@ -323,9 +328,9 @@ export function Footer() {
 
             {/* NEED HELP Column matching Screenshot 151 */}
             <div className="space-y-3.5">
-              <h4 className="font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black">
+              <h3 className="font-heading text-[12px] font-extrabold uppercase tracking-[1.2px] text-black">
                 NEED HELP?
-              </h4>
+              </h3>
               <div>
                 <a
                   href={SITE_BRAND.whatsappPlainUrl}
@@ -405,9 +410,10 @@ export function Footer() {
               <span>Secure Payments:</span>
               <Image
                 src={SITE_BRAND.assets.paymentStrip}
-                alt="Payment methods"
+                alt="Accepted payment badges including UPI, Visa, Mastercard, RuPay, and Cash on Delivery"
                 width={260}
                 height={26}
+                sizes="260px"
                 className="h-[22px] w-auto object-contain"
               />
             </div>

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Farm to Fork",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Farm to Fork Process",
   description:
-    "Every Namo Narayana product travels a carefully guarded path from native sourcing and Bilona churning to multi-layer testing and doorstep delivery.",
-  alternates: { canonical: "/pages/farm-to-fork" },
-};
+    "Follow our 4-step Farm to Fork standard: indigenous sourcing, wooden Bilona churning, multi-layer accredited lab testing, and fresh sealed delivery.",
+  path: "/pages/farm-to-fork",
+});
 
 const STEPS = [
   {

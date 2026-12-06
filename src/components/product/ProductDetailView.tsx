@@ -12,6 +12,7 @@ import type { ProductDTO } from "@/lib/catalog-queries";
 import { useStore } from "@/context/StoreContext";
 import { PDP_FAQS, SITE_BRAND } from "@/data/site-content";
 import { formatINR, formatShortDate } from "@/lib/format";
+import { getProductGalleryAlt } from "@/lib/seo";
 import {
   IS_STATIC_EXPORT,
   staticGetExtraReviews,
@@ -197,9 +198,14 @@ export function ProductDetailView({
               ) : (
                 <Image
                   src={activeMedia?.src ?? product.images[0]}
-                  alt={product.name}
+                  alt={getProductGalleryAlt(
+                    product.name,
+                    product.sizeLabel,
+                    activeMediaIndex
+                  )}
                   width={800}
                   height={800}
+                  sizes="(max-width: 1024px) 100vw, 52vw"
                   priority
                   className="w-full h-full object-contain"
                 />
@@ -217,8 +223,12 @@ export function ProductDetailView({
                     onClick={() => setActiveMediaIndex(idx)}
                     aria-label={
                       media.type === "video"
-                        ? "Play product video"
-                        : `View product image ${idx + 1}`
+                        ? `Play ${product.name} preparation video`
+                        : `View ${getProductGalleryAlt(
+                            product.name,
+                            product.sizeLabel,
+                            idx
+                          )}`
                     }
                     className={`relative aspect-square rounded-[8px] overflow-hidden border bg-[#FAF8F4] p-1 cursor-pointer transition-all ${
                       isActive
@@ -646,9 +656,10 @@ export function ProductDetailView({
             <div className="hidden sm:flex items-center gap-3 min-w-0">
               <Image
                 src={product.images[0]}
-                alt={product.name}
+                alt={`${product.name} sticky bar thumbnail`}
                 width={44}
                 height={44}
+                sizes="44px"
                 className="w-11 h-11 rounded object-contain border border-[#EFECE6]"
               />
               <div className="min-w-0">

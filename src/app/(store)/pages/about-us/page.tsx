@@ -3,13 +3,18 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { BILONA_STEPS, SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata, getAbsoluteUrl } from "@/lib/seo";
+import { LazyAutoVideo } from "@/components/common/LazyAutoVideo";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "About Namo Narayana — Traditional Bilona Ghee",
   description:
-    "Tradition in Every Spoon — At Namo Narayana, we are on a mission to bring pure, natural and honest food from our farms to your home.",
-  alternates: { canonical: "/pages/about-us" },
-};
+    "Discover how Namo Narayana (Himani Foods Pvt. Ltd.) partners with Indian farm families to hand-churn pure A2 Gir Cow Bilona Ghee tested across 90+ checks.",
+  path: "/pages/about-us",
+  imageUrl: SITE_BRAND.assets.aboutHeroBanner,
+  imageAlt:
+    "Tradition in Every Spoon — Gir cow and calf beside brass dairy vessels on an indigenous Indian farm",
+});
 
 const ABOUT_VIDEOS = [
   BILONA_STEPS[1].src,
@@ -19,16 +24,54 @@ const ABOUT_VIDEOS = [
 ];
 
 export default function AboutUsPage() {
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Namo Narayana",
+    url: getAbsoluteUrl("/pages/about-us"),
+    description:
+      "At Namo Narayana (Himani Foods Pvt. Ltd.), we partner with native dairy farms to prepare A2 Gir Cow Bilona Ghee using slow traditional churning.",
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: getAbsoluteUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About Us",
+        item: getAbsoluteUrl("/pages/about-us"),
+      },
+    ],
+  };
+
   return (
     <div className="w-full bg-[#FBF7EF]">
-      {/* Hero Banner matching Screenshot 873 */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
+      {/* Hero Banner */}
       <section className="w-full bg-[#FAF6EE]">
         <div className="max-w-[1600px] mx-auto">
           <Image
             src={SITE_BRAND.assets.aboutHeroBanner}
-            alt="Tradition in Every Spoon - At Namo Narayana, we are on a mission to bring pure, natural and honest food from our farms to your home."
+            alt="Tradition in Every Spoon — Indigenous Gir cow and calf beside traditional brass milk vessels"
             width={2400}
             height={1000}
+            sizes="(max-width: 1600px) 100vw, 1600px"
             priority
             className="w-full h-auto object-cover"
           />
@@ -43,14 +86,9 @@ export default function AboutUsPage() {
               key={src}
               className="aspect-[9/14] rounded-[16px] overflow-hidden bg-[#1C2B26] border border-[#E7E1D5] shadow-sm"
             >
-              <video
+              <LazyAutoVideo
                 src={src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={`Namo Narayana farm story video ${idx + 1}`}
+                ariaLabel={`Namo Narayana Bilona farm story clip ${idx + 1}`}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -142,9 +180,10 @@ export default function AboutUsPage() {
           <div className="rounded-[16px] overflow-hidden border border-[#E7E1D5] order-1 lg:order-2">
             <Image
               src={SITE_BRAND.assets.aboutSecondaryBanner}
-              alt="Tradition in Every Spoon - Bilona craft"
+              alt="Traditional wooden Bilona ghee preparation craft at Namo Narayana"
               width={1200}
               height={900}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="w-full h-auto object-cover"
             />
           </div>

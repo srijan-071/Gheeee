@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { PolicyPageLayout } from "@/components/common/PolicyPageLayout";
 import { SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Shipping Policy",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Shipping & Delivery Policy",
   description:
-    "Namo Narayana Shipping Policy — dispatch within 24-48 working hours, 3-7 working days pan-India delivery via Delhivery and Xpressbees, Free COD available.",
-  alternates: { canonical: "/policies/shipping-policy" },
-};
+    "Namo Narayana ships within 24-48 working hours across India via Delhivery & Xpressbees (3-7 working days) with Free Cash on Delivery.",
+  path: "/policies/shipping-policy",
+});
 
 const SECTIONS = [
   {

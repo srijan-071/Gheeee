@@ -28,13 +28,11 @@ export interface StaticCategorySeed {
   productSlugs: string[];
 }
 
-const SHARED_DESCRIPTION_HTML = `<p><strong>100% Pure Desi Cow Ghee</strong> - made using traditional bilona method. No additives, no preservatives. Rich in nutrients, perfect for pooja, cooking and health.</p><ul><li>Made from A2 desi cow milk</li><li>Traditional churned bilona method</li><li>No artificial colour or preservatives</li><li>Ideal for daily cooking &amp; pooja rituals</li></ul>`;
-
 const SHARED_HIGHLIGHTS = [
-  "Made from A2 desi cow milk",
-  "Traditional churned bilona method",
-  "No artificial colour or preservatives",
-  "Ideal for daily cooking & pooja rituals",
+  "100% Pure Indigenous Gir Cow A2 Milk",
+  "Earthen-Pot Curd & Wooden Bilona Churned",
+  "90+ Lab Purity Checks · Zero Preservatives",
+  "12-Month Ambient Shelf Life · FSSAI Licensed",
 ];
 
 export const PRODUCTS_SEED: StaticProductSeed[] = [
@@ -45,7 +43,7 @@ export const PRODUCTS_SEED: StaticProductSeed[] = [
     name: "Pure A2 Gir Cow Ghee 500 ml",
     slug: "pure-a2-gir-cow-ghee-500-ml",
     sizeLabel: "500 ml",
-    descriptionHtml: SHARED_DESCRIPTION_HTML,
+    descriptionHtml: `<p><strong>Namo Narayana Pure A2 Gir Cow Ghee (500 ml)</strong> is our #1 customer starter pack, sealed in an easy-to-handle glass jar for first-time tasters, smaller households, and daily Ayurvedic or pooja rituals.</p><p>Prepared from whole A2 milk of indigenous Gir cows—naturally set into curd in earthen pots, hand-churned with a traditional wooden bilona, and slow-simmered to preserve its golden danedar grain and Vitamin A, D, E, and K richness. Verified across 90+ accredited quality checks under FSSAI Licence 20826020001243.</p>`,
     highlights: SHARED_HIGHLIGHTS,
     price: 1249,
     compareAtPrice: 1749,
@@ -71,7 +69,7 @@ export const PRODUCTS_SEED: StaticProductSeed[] = [
     name: "Pure A2 Gir Cow Ghee 1 Litre",
     slug: "pure-desi-cow-ghee-1-litre",
     sizeLabel: "1 Litre",
-    descriptionHtml: SHARED_DESCRIPTION_HTML,
+    descriptionHtml: `<p><strong>Namo Narayana Pure A2 Gir Cow Ghee (1 Litre)</strong> is our signature everyday family jar—dressed in a traditional festive cloth potli and brass bell, rated 4.9/5 across 1,687 customer reviews, and priced at Rs. 2,350/L (5% per-litre savings).</p><p>Crafted strictly from cultured Gir cow A2 curd via wooden bilona hand-churning with zero cream shortcuts, zero additives, and natural Vitamins A, D, E, and K. Stays aromatic at room temperature for up to 12 months while supporting daily tadka, rotis, dal, sweets, and pooja lamps.</p>`,
     highlights: SHARED_HIGHLIGHTS,
     price: 2350,
     compareAtPrice: 3499,
@@ -101,7 +99,7 @@ export const PRODUCTS_SEED: StaticProductSeed[] = [
     name: "Pure A2 Gir Cow Ghee 2.5 Litre",
     slug: "pure-desi-cow-ghee-2-5-litre",
     sizeLabel: "2.5 Litre",
-    descriptionHtml: SHARED_DESCRIPTION_HTML,
+    descriptionHtml: `<p><strong>Namo Narayana Pure A2 Gir Cow Ghee (2.5 Litre)</strong> comes in a sturdy food-grade metal canister with a carry handle—ideal for active family kitchens seeking pantry value at Rs. 2,220/L (save 11%/L compared to the 500 ml pack).</p><p>Slow-churned in small batches from cultured Gir cow A2 curd without preservatives or artificial essence, every canister passes 90+ accredited purity tests (FSSAI 20826020001243) and keeps fresh for up to 12 months in cool, dry storage.</p>`,
     highlights: SHARED_HIGHLIGHTS,
     price: 5550,
     compareAtPrice: 8749,
@@ -126,7 +124,7 @@ export const PRODUCTS_SEED: StaticProductSeed[] = [
     name: "Pure A2 Gir Cow Ghee 5 Litre",
     slug: "pure-desi-cow-ghee-5-litre",
     sizeLabel: "5 Litre",
-    descriptionHtml: SHARED_DESCRIPTION_HTML,
+    descriptionHtml: `<p><strong>Namo Narayana Pure A2 Gir Cow Ghee (5 Litre — Best Value)</strong> delivers our lowest cost per litre at Rs. 2,100/L (save 15%/L, 39% off MRP), sealed inside a durable handle canister built for large households, festive mithai making, and traditional kitchens.</p><p>Each 5 Litre batch is made exclusively from indigenous Gir cow A2 milk fermented into earthen-pot curd, hand-churned by wooden bilona, and slow-cooked for rich aroma and Vitamins A, D, E, and K—lab verified across 90+ checks with Free COD Pan India.</p>`,
     highlights: SHARED_HIGHLIGHTS,
     price: 10500,
     compareAtPrice: 17499,
@@ -159,7 +157,7 @@ export const CATEGORIES_SEED: StaticCategorySeed[] = [
     name: "All Products",
     slug: "all-products",
     description:
-      "Explore our complete range of 100% pure A2 Gir Cow Bilona Ghee crafted on our native farms.",
+      "Shop our complete range of 100% pure A2 Gir Cow Bilona Ghee packs—from 500 ml starter jars to 5 Litre family canisters.",
     bannerImages: COLLECTION_BANNERS,
     productSlugs: ALL_GHEE_SLUGS,
   },
@@ -167,7 +165,7 @@ export const CATEGORIES_SEED: StaticCategorySeed[] = [
     name: "All Products",
     slug: "all",
     description:
-      "Explore our complete range of 100% pure A2 Gir Cow Bilona Ghee crafted on our native farms.",
+      "Shop our complete range of 100% pure A2 Gir Cow Bilona Ghee packs crafted in small batches on indigenous Indian farms.",
     bannerImages: COLLECTION_BANNERS,
     productSlugs: ALL_GHEE_SLUGS,
   },
@@ -175,21 +173,23 @@ export const CATEGORIES_SEED: StaticCategorySeed[] = [
     name: "Ghee",
     slug: "ghee",
     description:
-      "Hand-churned pure A2 Gir cow bilona ghee prepared from free-grazing indigenous cows.",
+      "Hand-churned pure A2 Gir Cow Bilona Ghee made from earthen-pot cultured curd and slow-simmered in small batches.",
     bannerImages: COLLECTION_BANNERS,
     productSlugs: ALL_GHEE_SLUGS,
   },
   {
     name: "Home page",
     slug: "frontpage",
-    description: "Featured best selling A2 Gir Cow Bilona Ghee packs.",
+    description:
+      "Customer-favourite A2 Gir Cow Bilona Ghee jars and bulk packs verified across 90+ quality checks.",
     bannerImages: COLLECTION_BANNERS,
     productSlugs: ALL_GHEE_SLUGS,
   },
   {
     name: "Pure Ghee & Honey",
     slug: "pure-ghee-honey",
-    description: "Pure traditional pantry staples crafted in small batches.",
+    description:
+      "Pure traditional pantry staples crafted slowly in small farm batches with zero preservatives.",
     bannerImages: COLLECTION_BANNERS,
     productSlugs: ALL_GHEE_SLUGS,
   },

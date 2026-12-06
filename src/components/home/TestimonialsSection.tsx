@@ -21,8 +21,8 @@ export function TestimonialsSection() {
               The Love We Earn, One Jar at a Time.
             </p>
             <p className="text-[14px] text-[#6B5D55] mt-1">
-              From first-time buyers to loyal families, discover why Namo
-              Narayana is becoming a trusted choice across India.
+              From first-time tasters to multi-year pantry regulars, see why
+              Indian families choose Namo Narayana A2 Gir Cow Bilona Ghee.
             </p>
           </div>
 
@@ -32,9 +32,13 @@ export function TestimonialsSection() {
               4.9
             </div>
             <div className="text-left">
-              <div className="text-[#F5B301] text-[15px] tracking-wider leading-none">
+              <div
+                aria-hidden="true"
+                className="text-[#F5B301] text-[15px] tracking-wider leading-none"
+              >
                 ★★★★★
               </div>
+              <span className="sr-only">4.9 out of 5 stars</span>
               <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#5C6B65] mt-1">
                 OVERALL RATING
               </p>
@@ -121,11 +125,12 @@ export function TestimonialsSection() {
                         t.featured ? "text-white/80" : "text-[#00584B]"
                       }`}
                     >
-                      ✓ {t.badge}
+                      <span aria-hidden="true">✓</span> {t.badge}
                     </p>
                   </div>
                 </div>
                 <span
+                  aria-hidden="true"
                   className={`text-[11px] ${
                     t.featured ? "text-white/60" : "text-[#5C6B65]"
                   }`}

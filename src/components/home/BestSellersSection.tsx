@@ -24,15 +24,15 @@ export function BestSellersSection({ products }: BestSellersSectionProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div className="max-w-[680px]">
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#5C6B65] mb-2">
-              CUSTOMERS’ FAVOURITE
+              CUSTOMER FAVOURITES
             </p>
             <h2 className="font-heading text-[32px] md:text-[42px] font-semibold text-[#242424] leading-[1.15]">
-              Best Seller
+              Best Sellers
             </h2>
             <p className="text-[15px] text-[#6B5D55] mt-2 leading-relaxed">
-              Loved for its rich aroma, authentic taste and everyday use, our
-              gir cow ghee is a customer favorite. Adding a wholesome richness
-              and flavor to every meal, it brings out the best in everything.
+              Small-batch A2 Gir Cow Bilona Ghee prized across Indian kitchens for
+              its roasted aroma, rich danedar texture, and verified batch
+              purity.
             </p>
           </div>
 

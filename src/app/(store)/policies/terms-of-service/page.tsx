@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { PolicyPageLayout } from "@/components/common/PolicyPageLayout";
 import { SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Terms of Service",
   description:
-    "Terms of Service governing access to and purchases from Namo Narayana.",
-  alternates: { canonical: "/policies/terms-of-service" },
-};
+    "Review the Terms of Service governing orders, billing, and use of the Namo Narayana (Himani Foods Pvt. Ltd.) storefront.",
+  path: "/policies/terms-of-service",
+});
 
 const SECTIONS = [
   {

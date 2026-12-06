@@ -76,7 +76,11 @@ export function ProductCard({
 
           <button
             type="button"
-            aria-label="Add to wishlist"
+            aria-label={
+              isWishlisted
+                ? `Remove ${product.name} from wishlist`
+                : `Add ${product.name} to wishlist`
+            }
             aria-pressed={isWishlisted}
             onClick={() => toggleWishlist(product.slug)}
             className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm cursor-pointer ${
@@ -96,9 +100,10 @@ export function ProductCard({
           >
             <Image
               src={product.images[0]}
-              alt={product.name}
+              alt={`Namo Narayana ${product.name} — Pure A2 Bilona Ghee pack`}
               width={500}
               height={500}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
             />
           </Link>
@@ -118,6 +123,10 @@ export function ProductCard({
             <span className="text-[#0B7A43] tracking-tight" aria-hidden="true">
               ★★★★★
             </span>
+            <span className="sr-only">
+              Rated {product.rating} out of 5 stars based on{" "}
+              {product.reviewCount} reviews
+            </span>
             <span className="text-[#5C6B65] font-medium">
               ({product.reviewCount})
             </span>
@@ -129,7 +138,14 @@ export function ProductCard({
               <div className="text-[11px] font-medium text-[#5C6B65]">
                 Popularity
               </div>
-              <div className="h-[4px] w-full rounded-full bg-[#EFECE6] overflow-hidden">
+              <div
+                role="progressbar"
+                aria-label={`${product.name} popularity`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Number.parseInt(popularityWidth, 10)}
+                className="h-[4px] w-full rounded-full bg-[#EFECE6] overflow-hidden"
+              >
                 <div
                   className="h-full rounded-full bg-[#082617]"
                   style={{ width: popularityWidth }}

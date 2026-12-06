@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -51,6 +51,15 @@ export function CartDrawer({ upsellProducts }: CartDrawerProps) {
     text: string;
   } | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeCart();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isCartOpen, closeCart]);
 
   if (!isCartOpen) return null;
 
@@ -122,7 +131,7 @@ export function CartDrawer({ upsellProducts }: CartDrawerProps) {
 
         {/* Sub Strip */}
         <div className="bg-[#00584B] text-white py-2 px-4 text-center text-[12px] font-semibold tracking-wide shrink-0">
-          <span>Trusted by 10 Lakh+ Customers</span>
+          <span>Trusted by 27,000+ Households · Free COD Pan India</span>
         </div>
 
         {/* Body */}
@@ -175,9 +184,10 @@ export function CartDrawer({ upsellProducts }: CartDrawerProps) {
                     >
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={`${item.name} (${item.sizeLabel})`}
                         width={110}
                         height={110}
+                        sizes="86px"
                         className="w-full h-full object-contain p-1"
                       />
                     </Link>
@@ -287,9 +297,10 @@ export function CartDrawer({ upsellProducts }: CartDrawerProps) {
                     >
                       <Image
                         src={reco.images[0]}
-                        alt={reco.name}
+                        alt={`${reco.name} thumbnail`}
                         width={96}
                         height={96}
+                        sizes="56px"
                         className="w-full h-full object-contain"
                       />
                     </Link>

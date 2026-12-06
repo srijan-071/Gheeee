@@ -11,6 +11,7 @@ import {
   STATS_ITEMS,
   TRUST_MARQUEE_ITEMS,
 } from "@/data/site-content";
+import { buildRouteMetadata, getAbsoluteUrl } from "@/lib/seo";
 import { BestSellersSection } from "@/components/home/BestSellersSection";
 import { LabTraditionSection } from "@/components/home/LabTraditionSection";
 import { BilonaJourneySection } from "@/components/home/BilonaJourneySection";
@@ -21,11 +22,17 @@ import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { FaqAccordion } from "@/components/common/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Buy Pure A2 Gir Cow Bilona Ghee Online - Namo Narayana",
-  description:
-    "Order 100% pure A2 Gir Cow Bilona Ghee online. Traditional hand-churned ghee with 90+ quality checks and lab reports. Free COD pan India.",
-  alternates: {
-    canonical: "/",
+  ...buildRouteMetadata({
+    title: "Pure A2 Gir Cow Bilona Ghee Online — 90+ Lab Checks",
+    description:
+      "Shop 100% pure hand-churned A2 Gir Cow Bilona Ghee from Namo Narayana. Every batch passes 90+ accredited lab checks with Free COD Pan India.",
+    path: "/",
+    imageUrl: SITE_BRAND.assets.heroBanner,
+    imageAlt:
+      "Shuddhta Ki Baat, Report Ke Saath — Namo Narayana Pure A2 Gir Cow Bilona Ghee with 90+ checks and lab report",
+  }),
+  title: {
+    absolute: "Buy Pure A2 Gir Cow Bilona Ghee Online - Namo Narayana",
   },
 };
 
@@ -34,21 +41,59 @@ const MARQUEE_ICONS = [Droplet, ShieldCheck, Leaf, Sparkles, Truck];
 export default async function HomePage() {
   const products = await getAllProductsSorted("best-selling");
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOMEPAGE_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Namo Narayana Best Seller A2 Gir Cow Bilona Ghee",
+    itemListElement: products.slice(0, 4).map((p, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: getAbsoluteUrl(`/products/${p.slug}`),
+      name: p.name,
+    })),
+  };
+
   return (
     <div className="w-full overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+
       {/* Section 3: Hero Banner */}
       <section className="w-full bg-[#FFF8F0]">
+        <h1 className="sr-only">
+          Namo Narayana Pure A2 Gir Cow Bilona Ghee — Hand-Churned &amp; Lab Tested Across 90+ Quality Checks
+        </h1>
         <div className="max-w-[1600px] mx-auto">
           <Link
             href="/products/pure-desi-cow-ghee-5-litre"
-            aria-label="Shop Pure A2 Gir Cow Bilona Ghee"
+            aria-label="Explore Namo Narayana Pure A2 Gir Cow Bilona Ghee 5 Litre value pack"
             className="block w-full"
           >
             <Image
               src={SITE_BRAND.assets.heroBanner}
-              alt="Namo Narayana Pure A2 Gir Cow Bilona Ghee"
+              alt="Shuddhta Ki Baat, Report Ke Saath — Elvish Yadav holding a jar of Namo Narayana Pure A2 Gir Cow Bilona Ghee beside 90+ quality checks and batch lab report badges"
               width={1920}
               height={1015}
+              sizes="(max-width: 1600px) 100vw, 1600px"
               priority
               className="w-full h-auto object-cover"
             />
@@ -56,7 +101,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Trust Feature Marquee with outline icons matching reference */}
+      {/* Section 4: Trust Feature Marquee */}
       <section
         aria-label="Key quality highlights"
         className="w-full bg-[#FFF8F0] border-y border-[#E3DCCC] py-3 overflow-hidden"
@@ -69,9 +114,10 @@ export default async function HomePage() {
                 return (
                   <span
                     key={`${repeatIdx}-${item}`}
+                    aria-hidden={repeatIdx > 0}
                     className="inline-flex items-center gap-2.5 px-2"
                   >
-                    <Icon className="w-4 h-4 text-[#00584B]" />
+                    <Icon className="w-4 h-4 text-[#00584B]" aria-hidden="true" />
                     <span>{item}</span>
                     <span className="text-[#5C6B65] pl-4" aria-hidden="true">
                       •
@@ -89,6 +135,7 @@ export default async function HomePage() {
 
       {/* Section 6: Stats Counter Banner */}
       <section
+        aria-label="Brand impact metrics"
         className="relative w-full py-12 md:py-16 px-4 lg:px-8 text-white overflow-hidden"
         style={{
           backgroundColor: "#082617",
@@ -130,9 +177,10 @@ export default async function HomePage() {
         <div className="max-w-[1600px] mx-auto">
           <Image
             src={SITE_BRAND.assets.whyChooseBanner}
-            alt="Why Choose Namo Narayan Ghee — 100% Pure & Natural, No Added Preservatives, 100% Vegetarian Product, Trusted by Thousands"
+            alt="Why Choose Namo Narayana Ghee — 100% Pure and Natural, No Added Preservatives, 100% Vegetarian Product, Trusted by Thousands across India"
             width={2400}
             height={780}
+            sizes="(max-width: 1600px) 100vw, 1600px"
             className="w-full h-auto object-cover"
           />
         </div>
@@ -144,14 +192,14 @@ export default async function HomePage() {
       {/* Section 11: Product Spotlight Split */}
       <ProductSpotlightSection products={products} />
 
-      {/* Section 12: Press Strip Marquee matching Screenshot 760 */}
+      {/* Section 12: Press Strip Marquee */}
       <section className="w-full bg-[#082617] text-white py-11 overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-8 text-center mb-6">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFBC71] mb-1.5">
             IN THE SPOTLIGHT
           </p>
           <h2 className="font-heading text-[28px] md:text-[38px] font-semibold text-white">
-            Trusted and Loved Across India
+            Featured &amp; Recognized Across India
           </h2>
         </div>
 
@@ -161,6 +209,7 @@ export default async function HomePage() {
               {PRESS_PUBLICATIONS.map((name) => (
                 <span
                   key={`${repeatIdx}-${name}`}
+                  aria-hidden={repeatIdx > 0}
                   className="font-heading text-[20px] sm:text-[24px] md:text-[26px] font-bold tracking-tight text-white/95"
                 >
                   {name}

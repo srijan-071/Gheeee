@@ -39,6 +39,7 @@ export function FaqAccordion({
         <div className="space-y-3">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
+            const panelId = `faq-panel-${idx}`;
             return (
               <div
                 key={item.question}
@@ -47,18 +48,20 @@ export function FaqAccordion({
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-[16px] font-semibold text-[#1C2B26] hover:text-[#00584B] cursor-pointer"
                 >
                   <span>{item.question}</span>
                   {isOpen ? (
-                    <X className="w-5 h-5 shrink-0 text-[#00584B]" />
+                    <X className="w-5 h-5 shrink-0 text-[#00584B]" aria-hidden="true" />
                   ) : (
-                    <Plus className="w-5 h-5 shrink-0 text-[#00584B]" />
+                    <Plus className="w-5 h-5 shrink-0 text-[#00584B]" aria-hidden="true" />
                   )}
                 </button>
                 {isOpen && (
                   <div
+                    id={panelId}
                     role="region"
                     aria-label={item.question}
                     className="px-5 pb-4 text-[14px] sm:text-[15px] text-[#2B211D]/85 leading-relaxed border-t border-[#EFECE6] pt-3"

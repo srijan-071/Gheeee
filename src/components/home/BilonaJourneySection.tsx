@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { BILONA_STEPS } from "@/data/site-content";
+import { LazyAutoVideo } from "@/components/common/LazyAutoVideo";
 
 export function BilonaJourneySection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -33,11 +34,9 @@ export function BilonaJourneySection() {
             The Bilona Journey
           </h2>
           <p className="text-[15px] text-[#2B211D]/85 leading-relaxed">
-            From Our Farms to Your Family&apos;s Kitchen! Every jar of Namo
-            Narayana A2 Gir Cow Bilona Ghee is crafted using the traditional
-            Bilona method, a time-honoured process that values patience over
-            shortcuts. Every step is carefully followed to preserve purity,
-            authentic taste, and natural goodness.
+            Every jar of Namo Narayana A2 Gir Cow Bilona Ghee is crafted along an
+            unhurried farm-to-kitchen path—natural curd setting, wooden bilona
+            churning, slow simmering, and 90+ quality checks before dispatch.
           </p>
           <div className="pt-1">
             <Link
@@ -75,21 +74,18 @@ export function BilonaJourneySection() {
                     {item.step}
                   </span>
                   {item.type === "video" ? (
-                    <video
+                    <LazyAutoVideo
                       src={item.src}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
+                      ariaLabel={item.ariaLabel}
                       className="w-full h-full object-cover"
                     />
                   ) : (
                     <Image
                       src={item.src}
-                      alt={item.title}
+                      alt={item.ariaLabel}
                       width={400}
                       height={300}
+                      sizes="270px"
                       className="w-full h-full object-cover"
                     />
                   )}

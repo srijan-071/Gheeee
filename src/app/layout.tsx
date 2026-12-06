@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Figtree, Poppins } from "next/font/google";
 import { StoreProvider } from "@/context/StoreContext";
 import { SITE_BRAND } from "@/data/site-content";
+import { getAbsoluteUrl, getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -25,30 +26,38 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(`${siteUrl}/`),
   title: {
     default: "Buy Pure A2 Gir Cow Bilona Ghee Online - Namo Narayana",
     template: "%s - Namo Narayana",
   },
   description:
-    "Order 100% pure A2 Gir Cow Ghee hand-churned using traditional Bilona method. Lab tested with 90+ quality checks, free COD pan-India, farm fresh & preservative-free.",
+    "Order 100% pure A2 Gir Cow Bilona Ghee crafted from cultured earthen-pot curd. Batch tested across 90+ lab parameters with Free COD Pan India.",
   openGraph: {
     type: "website",
-    siteName: "Namo Narayana",
+    siteName: SITE_BRAND.name,
+    url: getAbsoluteUrl("/"),
     title: "Buy Pure A2 Gir Cow Bilona Ghee Online - Namo Narayana",
     description:
-      "Traditional Bilona churned A2 Gir Cow Ghee from native Indian farms. 90+ quality checks, lab report in every pack.",
+      "Traditional Bilona churned A2 Gir Cow Ghee from native Indian farms. 90+ quality checks and downloadable batch lab reports.",
     images: [
       {
         url: SITE_BRAND.assets.heroBanner,
         width: 1725,
         height: 912,
-        alt: "Namo Narayana Pure A2 Gir Cow Bilona Ghee",
+        alt: "Namo Narayana Pure A2 Gir Cow Bilona Ghee banner",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Buy Pure A2 Gir Cow Bilona Ghee Online - Namo Narayana",
+    description:
+      "Traditional Bilona churned A2 Gir Cow Ghee from native Indian farms with 90+ lab checks.",
+    images: [SITE_BRAND.assets.heroBanner],
   },
 };
 
@@ -62,9 +71,19 @@ export default function RootLayout({
     "@type": "Organization",
     name: SITE_BRAND.name,
     legalName: SITE_BRAND.legalName,
-    url: siteUrl,
-    logo: SITE_BRAND.assets.headerLogo,
+    url: getAbsoluteUrl("/"),
+    logo: {
+      "@type": "ImageObject",
+      url: SITE_BRAND.assets.headerLogo,
+    },
     email: SITE_BRAND.email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: SITE_BRAND.phones[0],
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["en", "hi"],
+    },
     sameAs: [
       SITE_BRAND.social.instagram,
       SITE_BRAND.social.facebook,
@@ -76,10 +95,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_BRAND.name,
-    url: siteUrl,
+    url: getAbsoluteUrl("/"),
     potentialAction: {
       "@type": "SearchAction",
-      target: `${siteUrl}/search?q={search_term_string}`,
+      target: `${getAbsoluteUrl("/search")}?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

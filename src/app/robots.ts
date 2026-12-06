@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
+import { getAbsoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return {
     rules: [
       {
@@ -12,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/checkout", "/account", "/cart"],
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: getAbsoluteUrl("/sitemap.xml"),
   };
 }

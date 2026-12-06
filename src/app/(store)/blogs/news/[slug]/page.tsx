@@ -2,12 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { SITE_BRAND } from "@/data/site-content";
 import {
   getAllProductsSorted,
   getBlogPostBySlug,
   getBlogPosts,
   getRelatedBlogPosts,
 } from "@/lib/catalog-queries";
+import { buildRouteMetadata, getAbsoluteUrl } from "@/lib/seo";
 import { formatShortDate } from "@/lib/format";
 import { ShareArticleButton } from "@/components/common/ShareArticleButton";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -15,8 +17,6 @@ import { ProductCard } from "@/components/product/ProductCard";
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export async function generateStaticParams() {
   const { posts } = await getBlogPosts(1, 100);
@@ -30,19 +30,14 @@ export async function generateMetadata({
   const post = await getBlogPostBySlug(slug);
   if (!post) return { title: "Article Not Found" };
 
-  return {
+  return buildRouteMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blogs/news/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      publishedTime: post.publishedAt,
-      authors: [post.author],
-      images: [{ url: post.coverImage }],
-    },
-  };
+    path: `/blogs/news/${post.slug}`,
+    imageUrl: post.coverImage,
+    imageAlt: post.title,
+    type: "article",
+  });
 }
 
 export default async function BlogArticlePage({ params }: ArticlePageProps) {
@@ -54,6 +49,8 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
     getAllProductsSorted("best-selling"),
     getRelatedBlogPosts(post.slug, 3),
   ]);
+
+  const articleUrl = getAbsoluteUrl(`/blogs/news/${post.slug}`);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -68,9 +65,38 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Namo Narayana",
+      name: SITE_BRAND.name,
+      logo: {
+        "@type": "ImageObject",
+        url: SITE_BRAND.assets.headerLogo,
+      },
     },
-    mainEntityOfPage: `${siteUrl}/blogs/news/${post.slug}`,
+    mainEntityOfPage: articleUrl,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: getAbsoluteUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blogs",
+        item: getAbsoluteUrl("/blogs/news"),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: articleUrl,
+      },
+    ],
   };
 
   return (
@@ -79,14 +105,19 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
-      {/* Full-bleed Hero Banner Overlay matching Screenshot 852 */}
+      {/* Full-bleed Hero Banner Overlay */}
       <section className="relative w-full bg-[#082617] overflow-hidden">
         <div className="relative max-w-[1600px] mx-auto aspect-[21/9] min-h-[260px] max-h-[440px]">
           <Image
             src={post.coverImage}
             alt={post.title}
             fill
+            sizes="(max-width: 1600px) 100vw, 1600px"
             priority
             className="object-cover"
           />

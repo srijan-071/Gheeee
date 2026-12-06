@@ -14,10 +14,10 @@ interface ProductSpotlightSectionProps {
 }
 
 const SPOTLIGHT_HIGHLIGHTS = [
-  "Bilona Churned Process",
-  "90+ Quality Lab Tests",
-  "No Preservatives Added",
-  "No Additives or Preservatives",
+  "Traditional Wooden Bilona Churned",
+  "90+ Accredited Lab Checks",
+  "Zero Preservatives or Essence",
+  "Batch Lab Report Verified",
 ];
 
 export function ProductSpotlightSection({
@@ -47,9 +47,10 @@ export function ProductSpotlightSection({
           <div className="rounded-[18px] overflow-hidden border border-[#E7E1D5] bg-white shadow-sm">
             <Image
               src={SITE_BRAND.assets.spotlightImage}
-              alt="Pure A2 Desi Ghee"
+              alt="Namo Narayana Pure A2 Gir Cow Bilona Ghee glass jars arranged with traditional brass serving bowls"
               width={900}
               height={900}
+              sizes="(max-width: 1024px) 100vw, 52vw"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -61,11 +62,11 @@ export function ProductSpotlightSection({
                 BEST SELLER
               </span>
               <h3 className="font-heading text-[26px] md:text-[30px] font-semibold text-[#1C2B26]">
-                Pure A2 Desi Ghee
+                Pure A2 Gir Cow Bilona Ghee
               </h3>
               <p className="text-[14px] text-[#5C6B65] mt-1">
-                Bilona churned from pure A2 milk. Rich in Omega-3, Vitamin A, D,
-                E &amp; K.
+                Cultured from whole A2 milk of indigenous Gir cows and
+                hand-churned slowly for Vitamins A, D, E, and K.
               </p>
 
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
@@ -101,9 +102,10 @@ export function ProductSpotlightSection({
                       >
                         <Image
                           src={p.images[0]}
-                          alt={p.name}
+                          alt={`${p.name} pack thumbnail`}
                           width={70}
                           height={70}
+                          sizes="48px"
                           className="w-full h-full object-contain"
                         />
                       </Link>

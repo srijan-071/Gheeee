@@ -55,7 +55,18 @@ export function Header({ previewProducts }: HeaderProps) {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShopOpenPath(null);
+        setSearchFocused(false);
+        setMobileMenuPath(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -228,14 +239,15 @@ export function Header({ previewProducts }: HeaderProps) {
           {/* Center Logo */}
           <Link
             href="/"
-            aria-label="Namo Narayana"
+            aria-label="Namo Narayana Home"
             className="flex items-center justify-center shrink-0"
           >
             <Image
               src={SITE_BRAND.assets.headerLogo}
-              alt="Namo Narayana"
+              alt="Namo Narayana crest logo"
               width={78}
               height={54}
+              sizes="78px"
               priority
               className="h-[54px] w-auto object-contain"
             />
@@ -282,9 +294,10 @@ export function Header({ previewProducts }: HeaderProps) {
                         >
                           <Image
                             src={p.images[0]}
-                            alt={p.name}
+                            alt={`${p.name} thumbnail`}
                             width={40}
                             height={40}
+                            sizes="40px"
                             className="w-10 h-10 rounded object-cover border border-[#EFEAE0]"
                           />
                           <div className="min-w-0 flex-1">
@@ -353,12 +366,13 @@ export function Header({ previewProducts }: HeaderProps) {
               <Menu className="w-6 h-6" />
             </button>
 
-            <Link href="/" aria-label="Namo Narayana" className="shrink-0">
+            <Link href="/" aria-label="Namo Narayana Home" className="shrink-0">
               <Image
                 src={SITE_BRAND.assets.headerLogo}
-                alt="Namo Narayana"
+                alt="Namo Narayana crest logo"
                 width={66}
                 height={46}
+                sizes="66px"
                 priority
                 className="h-[46px] w-auto object-contain"
               />
@@ -455,6 +469,7 @@ export function Header({ previewProducts }: HeaderProps) {
               <div className="rounded-[8px] overflow-hidden">
                 <button
                   type="button"
+                  aria-expanded={mobileShopExpanded}
                   onClick={() => setMobileShopExpanded((prev) => !prev)}
                   className="w-full flex items-center justify-between px-3 py-3 text-[#1A1A1A] hover:bg-[#FAF8F4] cursor-pointer"
                 >

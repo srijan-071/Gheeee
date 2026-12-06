@@ -1,18 +1,22 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PRODUCTS_SEED } from "@/data/catalog";
+import { PDP_FAQS, SITE_BRAND } from "@/data/site-content";
 import {
   getAllProductsSorted,
   getProductBySlug,
   getProductReviews,
 } from "@/lib/catalog-queries";
+import {
+  buildRouteMetadata,
+  getAbsoluteUrl,
+  getProductGalleryAlt,
+} from "@/lib/seo";
 import { ProductDetailView } from "@/components/product/ProductDetailView";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export async function generateStaticParams() {
   try {
@@ -33,15 +37,13 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
 
-  return {
-    title: `${product.name}`,
-    description: `${product.name} — 100% Pure A2 Gir Cow Bilona Ghee made using traditional hand-churned Bilona method. Free COD pan India.`,
-    alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
-      title: product.name,
-      images: product.images[0] ? [{ url: product.images[0] }] : [],
-    },
-  };
+  return buildRouteMetadata({
+    title: `${product.name} — Pure Bilona Ghee (${product.discountPercent}% Off)`,
+    description: `Order ${product.name} at Rs. ${product.price} (${product.unitPriceLabel}, save ${product.discountPercent}%). Hand-churned A2 Gir cow Bilona ghee tested across 90+ quality checks with Free COD.`,
+    path: `/products/${product.slug}`,
+    imageUrl: product.images[0],
+    imageAlt: getProductGalleryAlt(product.name, product.sizeLabel, 0),
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -54,33 +56,64 @@ export default async function ProductPage({ params }: ProductPageProps) {
     getProductReviews(product.id),
   ]);
 
+  const productUrl = getAbsoluteUrl(`/products/${product.slug}`);
+
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     image: product.images,
-    description:
-      "100% Pure Desi Cow Ghee made using traditional bilona method. No additives, no preservatives.",
+    description: `Namo Narayana ${product.name} (${product.unitPriceLabel}) — crafted from whole A2 milk of indigenous Gir cows using earthen-pot curd and wooden Bilona hand-churning, tested across 90+ accredited purity parameters.`,
     sku: product.sku,
     brand: {
       "@type": "Brand",
-      name: "Namo Narayana",
+      name: SITE_BRAND.name,
     },
     offers: {
       "@type": "Offer",
-      url: `${siteUrl}/products/${product.slug}`,
+      url: productUrl,
       priceCurrency: "INR",
       price: product.price.toFixed(2),
+      itemCondition: "https://schema.org/NewCondition",
       availability:
         product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0.00",
+          currency: "INR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "IN",
+        },
+      },
     },
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: product.rating,
       reviewCount: product.reviewCount,
     },
+    ...(reviews.length > 0
+      ? {
+          review: reviews.slice(0, 3).map((rev) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: rev.authorName },
+            datePublished: rev.createdAt.split("T")[0],
+            name: rev.title,
+            reviewBody: rev.body,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: rev.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          })),
+        }
+      : {}),
   };
 
   const breadcrumbJsonLd = {
@@ -91,21 +124,34 @@ export default async function ProductPage({ params }: ProductPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: `${siteUrl}/`,
+        item: getAbsoluteUrl("/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Ghee",
-        item: `${siteUrl}/collections/ghee`,
+        item: getAbsoluteUrl("/collections/ghee"),
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.name,
-        item: `${siteUrl}/products/${product.slug}`,
+        item: productUrl,
       },
     ],
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: PDP_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 
   return (
@@ -117,6 +163,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <ProductDetailView
         key={product.id}

@@ -17,23 +17,25 @@ export function FloatingCartPill() {
 
   if (cart.totalQuantity === 0 || isCartOpen || hiddenOnRoute) return null;
 
-  const firstImage = cart.items[0]?.image;
+  const firstItem = cart.items[0];
+  const firstImage = firstItem?.image;
 
   return (
     <div className="fixed bottom-4 left-3 sm:left-1/2 sm:-translate-x-1/2 z-30">
       <button
         type="button"
         onClick={openCart}
-        aria-label="View cart"
+        aria-label={`View cart (${cart.totalQuantity} items)`}
         className="flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1C2320] text-white pl-1.5 sm:pl-2 pr-1.5 py-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.3)] border border-white/10 hover:scale-[1.02] transition-transform cursor-pointer"
       >
         {firstImage && (
           <div className="w-9 h-9 rounded-full bg-white overflow-hidden shrink-0">
             <Image
               src={firstImage}
-              alt="Cart item"
+              alt={firstItem?.name ?? "Namo Narayana cart product"}
               width={40}
               height={40}
+              sizes="40px"
               className="w-full h-full object-contain"
             />
           </div>

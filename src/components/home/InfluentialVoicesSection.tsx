@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { INFLUENTIAL_REELS } from "@/data/site-content";
+import { LazyAutoVideo } from "@/components/common/LazyAutoVideo";
 
 export function InfluentialVoicesSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -40,7 +41,7 @@ export function InfluentialVoicesSection() {
         <div className="relative">
           <button
             type="button"
-            aria-label="Previous"
+            aria-label="Previous testimonial video"
             onClick={() => slide(-1)}
             className="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-[#E3DCCC] shadow-md items-center justify-center text-[#1C2B26] hover:border-[#00584B] cursor-pointer"
           >
@@ -51,29 +52,31 @@ export function InfluentialVoicesSection() {
             ref={trackRef}
             className="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2"
           >
-            {INFLUENTIAL_REELS.map((reel) => {
+            {INFLUENTIAL_REELS.map((reel, idx) => {
               const isMuted = unmutedId !== reel.id;
               return (
                 <div
                   key={reel.id}
                   className="relative w-[220px] sm:w-[270px] lg:w-[295px] aspect-[9/16] shrink-0 rounded-[16px] overflow-hidden bg-[#1C2B26] border border-[#E3DCCC] shadow-sm"
                 >
-                  <video
+                  <LazyAutoVideo
                     ref={(el) => {
                       videoRefs.current[reel.id] = el;
                     }}
                     src={reel.videoUrl}
                     poster={reel.posterUrl}
-                    autoPlay
+                    ariaLabel={reel.ariaLabel}
                     muted={isMuted}
-                    loop
-                    playsInline
-                    preload="metadata"
                     className="w-full h-full object-cover"
                   />
                   <button
                     type="button"
-                    aria-label="Toggle mute"
+                    aria-pressed={!isMuted}
+                    aria-label={
+                      isMuted
+                        ? `Unmute reel ${idx + 1}`
+                        : `Mute reel ${idx + 1}`
+                    }
                     onClick={() => toggleMute(reel.id)}
                     className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center transition-colors cursor-pointer"
                   >
@@ -90,7 +93,7 @@ export function InfluentialVoicesSection() {
 
           <button
             type="button"
-            aria-label="Next"
+            aria-label="Next testimonial video"
             onClick={() => slide(1)}
             className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-[#E3DCCC] shadow-md items-center justify-center text-[#1C2B26] hover:border-[#00584B] cursor-pointer"
           >

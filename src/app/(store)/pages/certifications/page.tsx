@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ArrowRight, FileCheck2, ShieldCheck } from "lucide-react";
 import { SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Certifications",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Certifications & Lab Quality Reports",
   description:
-    "Quality isn't a claim - it's a paper trail. FSSAI licensed, 90+ quality lab tests, zero preservatives, 100% pure.",
-  alternates: { canonical: "/pages/certifications" },
-};
+    "Explore Namo Narayana FSSAI licensing (20826020001243) and 90+ accredited batch lab tests verifying pure, preservative-free A2 Bilona Ghee.",
+  path: "/pages/certifications",
+});
 
 export default function CertificationsPage() {
   return (

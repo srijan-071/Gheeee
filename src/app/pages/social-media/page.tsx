@@ -7,13 +7,14 @@ import {
   YouTubeIcon,
 } from "@/components/common/BrandIcons";
 import { SITE_BRAND } from "@/data/site-content";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Social Media",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Follow Namo Narayana on Social Media",
   description:
-    "Stay Connected — Follow Namo Narayana for updates, offers and behind-the-scenes content.",
-  alternates: { canonical: "/pages/social-media" },
-};
+    "Connect with Namo Narayana Official across Instagram, Facebook, YouTube, and WhatsApp for behind-the-scenes Bilona updates and member offers.",
+  path: "/pages/social-media",
+});
 
 export default function SocialMediaPage() {
   return (

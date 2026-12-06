@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 interface CollectionSortSelectProps {
   currentSort: string;
@@ -10,10 +10,9 @@ export function CollectionSortSelect({
   currentSort,
 }: CollectionSortSelectProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const next = new URLSearchParams(searchParams.toString());
+    const next = new URLSearchParams(window.location.search);
     next.set("sort", e.target.value);
     router.push(`?${next.toString()}`, { scroll: false });
   };

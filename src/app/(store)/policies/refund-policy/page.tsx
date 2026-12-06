@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PolicyPageLayout } from "@/components/common/PolicyPageLayout";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Refund Policy",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Return & Refund Policy",
   description:
-    "Namo Narayana Return & Refund Policy — damaged/wrong item protection, replacement, and 5-7 working day refund timelines.",
-  alternates: { canonical: "/policies/refund-policy" },
-};
+    "View Namo Narayana damaged or wrong-item replacement coverage and 5-7 working day UPI/bank refund timelines.",
+  path: "/policies/refund-policy",
+});
 
 const SECTIONS = [
   {

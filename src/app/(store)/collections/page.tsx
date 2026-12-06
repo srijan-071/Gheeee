@@ -3,13 +3,14 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getAllCategories } from "@/lib/catalog-queries";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Collections",
+export const metadata: Metadata = buildRouteMetadata({
+  title: "Product Collections",
   description:
-    "Browse all Namo Narayana product collections including Pure A2 Gir Cow Bilona Ghee.",
-  alternates: { canonical: "/collections" },
-};
+    "Browse all Namo Narayana traditional pantry collections including Pure A2 Gir Cow Bilona Ghee packs and upcoming artisanal essentials.",
+  path: "/collections",
+});
 
 export default async function CollectionsIndexPage() {
   const categories = await getAllCategories();
@@ -42,9 +43,10 @@ export default async function CollectionsIndexPage() {
                   {thumb ? (
                     <Image
                       src={thumb}
-                      alt={cat.name}
+                      alt={`${cat.name} collection preview jar`}
                       width={500}
                       height={375}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
